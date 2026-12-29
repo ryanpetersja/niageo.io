@@ -10,6 +10,7 @@ use App\Http\Controllers\CodeReviewController;
 use App\Http\Controllers\LogController;
 use App\Http\Controllers\ClientServerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\MonitoredEndpointController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
@@ -26,6 +27,28 @@ Route::view('/', 'welcome');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // The Game (docs/game.md): the board, the moves, the ledger and the settings.
+    Route::prefix('game')->name('game.')->controller(GameController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/scan', 'scan')->name('scan');
+        Route::post('/events', 'storeRequest')->name('events.store');
+        Route::get('/events/{event}', 'showEvent')->name('events.show');
+        Route::post('/events/{event}/respond', 'respond')->name('events.respond');
+        Route::post('/events/{event}/snooze', 'snooze')->name('events.snooze');
+        Route::post('/events/{event}/dismiss', 'dismiss')->name('events.dismiss');
+        Route::get('/actions/{action}', 'showAction')->name('actions.show');
+        Route::post('/actions/{action}/send', 'sendAction')->name('actions.send');
+        Route::post('/actions/{action}/redraft', 'redraftAction')->name('actions.redraft');
+        Route::delete('/actions/{action}', 'cancelAction')->name('actions.cancel');
+        Route::get('/ledger', 'ledger')->name('ledger');
+        Route::post('/ledger', 'storeLedger')->name('ledger.store');
+        Route::delete('/ledger/{entry}', 'destroyLedger')->name('ledger.destroy');
+        Route::middleware('can:manage-settings')->group(function () {
+            Route::get('/settings', 'settings')->name('settings');
+            Route::post('/settings', 'updateSettings')->name('settings.update');
+        });
+    });
 
     // Clients
     Route::resource('clients', ClientController::class);

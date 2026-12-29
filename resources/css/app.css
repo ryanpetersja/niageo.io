@@ -239,3 +239,48 @@ body.voice-docked .nav-links { column-gap: 1.1rem; }
     35% { box-shadow: 0 0 0 5px rgba(99, 102, 241, .40); }
     100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
 }
+
+/* ============================================================
+   The Game (docs/game.md)
+   ============================================================ */
+@layer components {
+    .game-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; }
+    .game-level {
+        width: 3.25rem; height: 3.25rem; border-radius: 1rem; flex: none; overflow: hidden;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; color: #fff;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 6px 18px rgba(99, 102, 241, .35);
+    }
+    .game-level img { width: 100%; height: 100%; object-fit: contain; }
+    .game-bar { height: .5rem; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .game-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #a78bfa); transition: width .4s ease; }
+    .game-bar--good > span { background: linear-gradient(90deg, #10b981, #34d399); }
+    .game-bar--warn > span { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    .game-treasury { position: relative; overflow: hidden; background-size: cover; background-position: center; }
+    .game-treasury::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(900px 300px at 0% 0%, rgba(99, 102, 241, .22), transparent 60%), linear-gradient(135deg, rgba(17, 24, 38, .88), rgba(17, 24, 38, .70)); }
+    .game-treasury > * { position: relative; }
+    .game-balance { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+    .game-card { border-left: 3px solid var(--border-strong); }
+    .game-card--money { border-left-color: var(--good); }
+    .game-card--cost { border-left-color: var(--warn); }
+    .game-card--infra { border-left-color: var(--danger); }
+    .game-card--relationship { border-left-color: var(--accent); }
+
+    .game-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .6rem; border-radius: .6rem; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .game-chip--in { background: var(--good-soft); color: var(--good); }
+    .game-chip--out { background: var(--warn-soft); color: var(--warn); }
+    .game-chip--rel { background: var(--accent-soft); color: var(--accent-ink); }
+
+    .game-rel { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; }
+    .game-rel + .game-rel { border-top: 1px solid var(--border); }
+    .game-rel-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: .7rem; flex: none; overflow: hidden; font-size: .7rem; font-weight: 800; color: #0a0e16; }
+    .game-rel-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .game-rel-badge--Bronze { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .game-rel-badge--Silver { background: linear-gradient(135deg, #94a3b8, #e2e8f0); }
+    .game-rel-badge--Gold { background: linear-gradient(135deg, #d97706, #fde68a); }
+    .game-rel-badge--Platinum { background: linear-gradient(135deg, #a5b4fc, #f8fafc); }
+
+    .game-art { width: 100%; max-width: 20rem; margin: 0 auto; display: block; }
+}

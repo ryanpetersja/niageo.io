@@ -26,6 +26,9 @@ new class extends Component
                 </div>
 
                 <div class="hidden sm:-my-px sm:ms-10 sm:flex nav-links">
+                    <x-nav-link :href="route('game.index')" :active="request()->routeIs('game.*')" wire:navigate>
+                        Game
+                    </x-nav-link>
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         Dashboard
                     </x-nav-link>
@@ -113,6 +116,7 @@ new class extends Component
 
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('game.index')" :active="request()->routeIs('game.*')" wire:navigate>Game</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>Dashboard</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')" wire:navigate>Clients</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('invoices.index')" :active="request()->routeIs('invoices.*')" wire:navigate>Invoices</x-responsive-nav-link>

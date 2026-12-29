@@ -22,6 +22,8 @@ class InvoiceApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // The fixtures carry fixed November and December 2026 dates; the clock stays with them.
+        $this->travelTo('2026-11-15 12:00:00');
         $this->user = User::factory()->create(['email' => 'ryan@example.test', 'password' => Hash::make('secret123')]);
         $this->client = Client::create(['company_name' => 'Campus Elite', 'billing_terms' => 'net_30', 'billing_email' => 'ap@campuselite.test', 'is_active' => true]);
     }

@@ -16,6 +16,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('invoices:mark-overdue')->dailyAt('08:00');
         $schedule->command('subscriptions:refresh')->dailyAt('08:00');
         $schedule->command('uptime:check')->everyMinute();
+        // The game board (docs/game.md): events from invoices, bills, monitors and quiet clients.
+        $schedule->command('game:scan')->hourly();
     }
 
     /**
